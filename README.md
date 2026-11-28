@@ -60,12 +60,10 @@ Most client work is under NDA, so client names are withheld and the code is priv
 
 ### One pattern I use: never let the agent claim success early
 
-```mermaid
-flowchart LR
-    A[User request] --> B[Intent model] --> C[Execution model] --> D{User confirms} --> E[Backend writes] --> F{Write verified?}
-    F -- Yes --> G[Reply: done]
-    F -- No --> H[Reply: not saved]
-```
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/guardrail-dark.svg">
+  <img src="./assets/guardrail-light.svg" width="100%" alt="Agent flow: user request, intent model, execution model, user confirmation, backend write, verification, then a done or not saved reply">
+</picture>
 
 In the productivity assistant, a code-level guardrail stops the model from saying "done" or "saved" until the backend confirms the action.
 
